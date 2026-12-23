@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAPPY LAND — 夜間值班</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Arial", "Noto Sans TC", sans-serif;
+  background: #fff5f5;
+  color: #755b67;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 25px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #d889a7;
+}
+
+.sound {
+  border: 1px solid #edc6d4;
+  background: #fffafa;
+  color: #a96d85;
+  border-radius: 20px;
+  padding: 9px 15px;
+}
+
+.hero {
+  width: 100%;
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+  padding: 50px 12px;
+}
+
+.park {
+  font-size: clamp(55px, 15vw, 100px);
+  margin: 20px 0;
+  filter: drop-shadow(0 5px 5px #e8c6d4);
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  letter-spacing: 7px;
+  color: #df91ad;
+  margin: 10px 0;
+}
+
+.subtitle {
+  color: #bd91a1;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.description {
+  margin: 28px auto;
+  line-height: 2;
+  font-size: 14px;
+}
+
+.start {
+  background: #e9a9bf;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 16px 40px;
+  font-size: 15px;
+  letter-spacing: 3px;
+  box-shadow: 0 5px 0 #cf8ba5;
+  transition: 0.2s;
+}
+
+.start:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}
+
+.notice {
+  background: #fffafa;
+  border: 1px solid #f1d5df;
+  border-radius: 15px;
+  padding: 18px;
+  max-width: 390px;
+  width: 100%;
+  margin: 35px auto;
+  text-align: left;
+  font-size: 12px;
+  line-height: 2;
+}
+
+.notice-title {
+  font-weight: bold;
+  color: #d889a7;
+  margin-bottom: 8px;
+}
+
+.footer {
+  font-size: 10px;
+  color: #c6a5b2;
+  letter-spacing: 2px;
+  margin-top: 20px;
+}
+
+/* 監控室 */
+
+#monitor {
+  display: none;
+  width: 100%;
+  max-width: 900px;
+  margin: 35px auto;
+}
+
+.monitor-title {
+  text-align: center;
+  color: #e09ab3;
+  letter-spacing: 4px;
+}
+
+.clock {
+  text-align: center;
+  margin: 20px;
+  color: #b98b9c;
+}
+
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.camera {
+  background: #fffafa;
+  border: 1px solid #eacbd6;
+  border-radius: 12px;
+  padding: 12px;
+  color: #956d7d;
+  text-align: left;
+}
+
+.camera-screen {
+  height: 110px;
+  background: #302d36;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #d8c4d0;
+  font-size: 25px;
+  position: relative;
+  overflow: hidden;
+}
+
+.camera-screen::after {
+  content: "REC ●";
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 9px;
+  color: #ff9da9;
+}
+
+.camera small {
+  display: block;
+  margin-top: 8px;
+}
+
+.log {
+  background: #fffafa;
+  border: 1px solid #eed6df;
+  padding: 15px;
+  border-radius: 12px;
+  margin-top: 20px;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.back {
+  margin-top: 20px;
+  background: #e9a9bf;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 20px;
+}
+
+@media (min-width: 650px) {
+  .camera-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .camera-screen {
+    height: 150px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+  <div class="top">
+    <div class="logo">✦ HAPPY LAND</div>
+    <button class="sound" id="soundBtn" onclick="toggleSound()">
+      ♫ 音效：關閉
+    </button>
+  </div>
+
+  <section class="hero" id="home">
+
+    <div class="park">🎡</div>
+
+    <h1>HAPPY LAND</h1>
+
+    <div class="subtitle">
+      THE HAPPIEST PLACE IN THE WORLD
+    </div>
+
+    <div class="description">
+      歡迎來到 HAPPY LAND！<br>
+      希望您有一個愉快的夜晚。<br><br>
+      今天，您是我們的夜間值班人員。<br>
+      請確認所有設施都已正常關閉。
+    </div>
+
+    <button class="start" onclick="startGame()">
+      START NIGHT SHIFT ✦
+    </button>
+
+    <div class="notice">
+      <div class="notice-title">
+        ♡ 夜間值班公告
+      </div>
+
+      01. 請確認所有遊樂設施已停止運作。<br>
+      02. 請勿擅自離開監控室。<br>
+      03. 如發現異常，請記錄並回報。<br>
+      04. 請不要相信所有出現在監視器裡的人。<br>
+      05. 祝您今晚工作愉快！
+    </div>
+
+    <div class="footer">
+      OPEN EVERY DAY · HAPPY LAND
+    </div>
+
+  </section>
+
+  <section id="monitor">
+
+    <h2 class="monitor-title">
+      ♡ NIGHT CONTROL ROOM ♡
+    </h2>
+
+    <div class="clock" id="clock">
+      23:00:00
+    </div>
+
+    <div class="description" style="text-align:center">
+      夜間監控系統已啟動。<br>
+      請選擇監視器查看園區狀況。
+    </div>
+
+    <div class="camera-grid">
+
+      <button class="camera" onclick="viewCamera(1)">
+        <div class="camera-screen">🎠</div>
+        CAM 01
+        <small>旋轉木馬</small>
+      </button>
+
+      <button class="camera" onclick="viewCamera(2)">
+        <div class="camera-screen">🎡</div>
+        CAM 02
+        <small>摩天輪</small>
+      </button>
+
+      <button class="camera" onclick="viewCamera(3)">
+        <div class="camera-screen">🍰</div>
+        CAM 03
+        <small>美食街</small>
+      </button>
+
+      <button class="camera" onclick="viewCamera(4)">
+        <div class="camera-screen">🏰</div>
+        CAM 04
+        <small>鬼屋</small>
+      </button>
+
+      <button class="camera" onclick="viewCamera(5)">
+        <div class="camera-screen">🎟️</div>
+        CAM 05
+        <small>遊樂園入口</small>
+      </button>
+
+      <button class="camera" onclick="viewCamera(6)">
+        <div class="camera-screen">🚪</div>
+        CAM 06
+        <small>員工通道</small>
+      </button>
+
+    </div>
+
+    <div class="log" id="log">
+      <b>系統訊息：</b><br>
+      23:00 — 夜間監控系統啟動。<br>
+      23:01 — 所有區域狀態正常。<br>
+      23:02 — 等待下一步指示。
+    </div>
+
+    <button class="back" onclick="goHome()">
+      返回首頁
+    </button>
+
+  </section>
+
+</div>
+
+<script>
+let audioContext = null;
+let musicTimer = null;
+let musicPlaying = false;
+
+function toggleSound() {
+
+  if (!musicPlaying) {
+    try {
+      audioContext = new (
+        window.AudioContext ||
+        window.webkitAudioContext
+      )();
+
+      if (audioContext.state === "suspended") {
+        audioContext.resume();
+      }
+
+      musicPlaying = true;
+      document.getElementById("soundBtn").innerText =
+        "♫ 音效：開啟";
+
+      playMusic();
+
+    } catch (error) {
+      alert("目前裝置無法播放音效。");
+    }
+
+  } else {
+
+    musicPlaying = false;
+
+    if (musicTimer) {
+      clearTimeout(musicTimer);
+    }
+
+    if (audioContext) {
+      audioContext.close();
+      audioContext = null;
+    }
+
+    document.getElementById("soundBtn").innerText =
+      "♫ 音效：關閉";
+  }
+}
+
+// 原創電子盒音樂
+function playMusic() {
+
+  if (!musicPlaying || !audioContext) return;
+
+  const notes = [
+    523.25, 659.25, 783.99,
+    659.25, 587.33, 698.46
+  ];
+
+  let index = 0;
+
+  function nextNote() {
+
+    if (!musicPlaying || !audioContext) return;
+
+    const osc = audioContext.createOscillator();
+    const gain = audioContext.createGain();
+
+    osc.type = "sine";
+    osc.frequency.value = notes[index % notes.length];
+
+    gain.gain.setValueAtTime(
+      0.035,
+      audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      audioContext.currentTime + 0.7
+    );
+
+    osc.connect(gain);
+    gain.connect(audioContext.destination);
+
+    osc.start();
+    osc.stop(audioContext.currentTime + 0.7);
+
+    index++;
+
+    musicTimer = setTimeout(nextNote, 650);
+  }
+
+  nextNote();
+}
+
+function startGame() {
+
+  document.getElementById("home").style.display = "none";
+  document.getElementById("monitor").style.display = "block";
+
+  document.getElementById("clock").innerText = "23:00:00";
+
+  window.scrollTo(0, 0);
+}
+
+function goHome() {
+
+  document.getElementById("monitor").style.display = "none";
+  document.getElementById("home").style.display = "block";
+
+  window.scrollTo(0, 0);
+}
+
+function viewCamera(number) {
+
+  const names = [
+    "",
+    "旋轉木馬",
+    "摩天輪",
+    "美食街",
+    "鬼屋",
+    "遊樂園入口",
+    "員工通道"
+  ];
+
+  document.getElementById("log").innerHTML =
+    "<b>CAM 0" + number + "｜" + names[number] +
+    "</b><br><br>" +
+    "連線成功。<br>" +
+    "目前畫面：沒有明顯異常。<br><br>" +
+    "系統訊息：請繼續觀察。";
+}
+</script>
+
+</body>
+</html>
